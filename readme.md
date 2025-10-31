@@ -1,5 +1,3 @@
-Topic table — What, Why, and How (TypeScript-focused)
-Below is a compact, practical table of the key TypeScript/ES6 topics we used or should learn next. For each topic I show what it is, why it matters, and how to use it (short code or usage tip). Use this as a quick reference while you build and refactor the Task Manager.
 Topic	What	Why	How (short example / usage)
 Interface	Describe object shape at compile time.	Enforces contracts, IDE autocompletion.	interface User { id:number; name:string }
 Type alias	Name a type (primitive, union, tuple...).	More flexible than interfaces in some cases.	`type ID = number
