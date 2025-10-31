@@ -1,12 +1,17 @@
 {
-  "name": "typescript-idea",
+  "name": "typescript-task-manager",
   "version": "1.0.0",
-  "description": "Topic table — What, Why, and How (TypeScript-focused) Below is a compact, practical table of the key TypeScript/ES6 topics we used or should learn next. For each topic I show what it is, why it matters, and how to use it (short code or usage tip). Use this as a quick reference while you build and refactor the Task Manager. Topic\tWhat\tWhy\tHow (short example / usage) Interface\tDescribe object shape at compile time.\tEnforces contracts, IDE autocompletion.\tinterface User { id:number; name:string } Type alias\tName a type (primitive, union, tuple...).\tMore flexible than interfaces in some cases.\t`type ID = number Enum\tNamed constants.\tSafer than string literals for limited choices.\tenum Status { PENDING='pending' } Class & Constructor\tOOP blueprint with state & behavior.\tEncapsulates logic and default values.\tclass Task { constructor(public id:number, public title:string){} } Readonly & Optional (?)\tMark immutable or optional fields.\tPrevent bugs and express intent in types.\treadonly id:number; description?:string; Generics\tReusable, type-safe functions/classes.\tBuild flexible libs without losing type safety.\tfunction id<T>(x:T):T { return x } Utility Types (Partial / Pick / Omit / Record)\tPredefined type transforms.\tQuick, DRY type manipulation.\tPartial<User>, Pick<User,'id'>, Omit<User,'email'> Mapped & Conditional Types\tCreate new types from existing ones.\tPowerful compile-time transformations.\ttype ReadonlyT<T>= { readonly [K in keyof T]: T[K] } keyof / typeof / infer\tType-level reflection & extraction.\tBuild generic libraries and safe helpers.\ttype K = keyof User; Union & Intersection\tCombine types (A\tB, A&B).\tRepresent multiple possible shapes. Type Guards / Narrowing\tRuntime check to narrow types.\tAvoid any and runtime errors.\tif (typeof x === 'string') { /* x: string */ } Async / Await & Promises\tHandle async code clearly.\tAvoid callback hell; readable flow.\tconst res = await fetchData(); Error handling (try/catch + custom errors)\tStructured error flow.\tFail fast & give meaningful messages.\tthrow new ValidationError('...') Modules (ESM import/export)\tOrganize code into files.\tEncapsulation and reuse.\texport class Task{}; import {Task} from './task' Higher-Order Functions (HOF)\tFunctions that return/take functions.\tCompose behavior, reuse logic.\tconst withLog = (fn) => (...a)=>{console.log(a); return fn(...a)} Currying / Partial application\tPre-fill function arguments.\tCreate specialized functions from general ones.\tconst add5 = add.bind(null,5) Tuple vs Array\tFixed-length typed array vs flexible array.\tModel fixed-structure data.\ttype Pair = [number,string]; Map & Set\tCollection types for performance/uniqueness.\tFast lookups, no duplicates.\tconst m = new Map<string,User>(); Proxy & Reflect\tIntercept object operations.\tCross-cutting concerns (validation, logging).\tnew Proxy(obj, { get(t,k){...} }) Decorators (advanced / TS experimental)\tMetadata on classes/properties/methods.\tBuild frameworks (NestJS uses them).\t@Controller() class C {} (enable experimentalDecorators) Dependency Injection (pattern)\tProvide dependencies externally.\tDecouples modules, testable code.\tUse constructor injection patterns or DI frameworks Request-scoped / Singleton patterns\tControl lifecycle and instantiation.\tEfficiency vs per-request isolation (NestJS context).\t@Injectable({scope: Scope.REQUEST}) in NestJS Type-safe Repository/Service interface\tInterface for persistence layer.\tSwap implementations (in-memory → DB) easily.\tinterface Repo<T>{ find():T[]; save(t:T):T } Testing types (mocks & typed stubs)\tStrongly-typed tests.\tCatch contract violations at compile time.\tconst mockRepo: Partial<Repo<Task>> = { find: ()=>[] } Utility: ReadonlyArray / Immutable patterns\tPrevent accidental mutation.\tSafer concurrency and fewer bugs.\treadonly string[] or as const",
-  "main": "index.js",
+  "type": "commonjs",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "tsc",
+    "start": "node dist/app.js",
+    "dev": "ts-node src/app.ts",
+    "clean": "rimraf dist"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC"
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "ts-node": "^10.9.2",
+    "@types/node": "^22.0.0",
+    "rimraf": "^5.0.0"
+  }
 }
